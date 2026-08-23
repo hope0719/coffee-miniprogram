@@ -1,0 +1,98 @@
+<view class="home">
+  <!-- 顶部导航栏 -->
+  <view class="topbar">
+    <view class="brand">
+      <view class="brand-mark">☕</view>
+      <view class="brand-text">
+        <text class="brand-name">COFFEE</text>
+        <text class="brand-sub">精品手冲</text>
+      </view>
+    </view>
+    <view class="location">
+      <text class="location-icon">📍</text>
+      <text class="location-text">雨花区店</text>
+    </view>
+  </view>
+
+  <!-- 滚动内容区 -->
+  <scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- Hero 区域 -->
+    <view class="hero">
+      <view class="hero-copy">
+        <text class="eyebrow">AMERICANO</text>
+        <view class="hero-title">
+          <text>经典</text>
+          <text class="hero-em">美式</text>
+        </view>
+        <text class="hero-desc">1 份浓缩 + 2 份清水，醇厚醒神，纯粹咖啡本味</text>
+        <view class="hero-btn">
+          <text>立即下单</text>
+          <text class="hero-btn-arrow">→</text>
+        </view>
+      </view>
+      <view class="hero-cup">
+        <view class="steam steam-one"></view>
+        <view class="steam steam-two"></view>
+        <view class="cup-image">☕</view>
+      </view>
+    </view>
+
+    <!-- 分类标题 -->
+    <view class="section-heading">
+      <view>
+        <text class="section-tag">MENU</text>
+        <view class="section-title">精选饮品</view>
+      </view>
+      <view class="section-more">查看全部 ›</view>
+    </view>
+
+    <!-- 分类标签 -->
+    <scroll-view class="categories" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        class="cate-item {{activeCategory === index ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onCategoryTap"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 产品列表 -->
+    <view class="product-grid">
+      <view class="product-card" wx:for="{{filteredProducts}}" wx:key="id">
+        <view class="product-image">
+          <text class="product-emoji">{{item.emoji}}</text>
+          <view class="product-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-desc">{{item.desc}}</view>
+          <view class="product-bottom">
+            <view class="product-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.price}}</text>
+            </view>
+            <view class="add-btn" bindtap="onAddToCart" data-id="{{item.id}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <!-- 购物车悬浮条 -->
+  <view class="cart-bar" wx:if="{{cartCount > 0}}">
+    <view class="cart-icon">
+      🛒
+      <view class="cart-badge">{{cartCount}}</view>
+    </view>
+    <view class="cart-info">
+      <text class="cart-label">已选 {{cartCount}} 件</text>
+      <text class="cart-total">¥ {{cartTotal}}</text>
+    </view>
+    <view class="cart-checkout">去结算</view>
+  </view>
+</view>

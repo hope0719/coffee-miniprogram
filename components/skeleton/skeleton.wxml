@@ -1,0 +1,62 @@
+<!-- 对应原 app/_sites-preview/SkeletonPreview.tsx：网站"建设中"占位骨架屏 -->
+<view class="sites-skeleton-preview">
+  <view class="sites-skeleton-header">
+    <view class="sites-skeleton-brand">
+      <view class="sk-block sk-circle"></view>
+      <view class="sk-block sk-line" style="width:112rpx"></view>
+    </view>
+    <view class="sites-skeleton-search"><view class="sk-block sk-search"></view></view>
+    <view class="sites-skeleton-actions">
+      <view class="sk-block sk-circle"></view>
+      <view class="sk-block sk-line action-btn"></view>
+    </view>
+  </view>
+
+  <view class="sites-skeleton-shell">
+    <view class="sites-skeleton-sidebar">
+      <view class="sk-block sk-line" style="width:66rpx"></view>
+      <view class="sites-skeleton-sidebar-list">
+        <view class="sites-skeleton-sidebar-row" wx:for="{{sidebars}}" wx:key="*this">
+          <view class="sk-block sk-ico"></view>
+          <view class="sk-block sk-line" style="width:{{item}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sites-skeleton-article">
+      <view class="sites-skeleton-article-heading">
+        <view class="sk-block sk-line" style="width:118rpx"></view>
+        <view class="sk-block sk-line" style="width:82%"></view>
+        <view class="sk-block sk-line" style="width:58%"></view>
+      </view>
+      <view class="sk-block sites-skeleton-article-media"></view>
+      <view class="sites-skeleton-article-meta">
+        <view class="sk-block sk-circle"></view>
+        <view class="sites-skeleton-article-author">
+          <view class="sk-block sk-line" style="width:116rpx"></view>
+          <view class="sk-block sk-line" style="width:82rpx"></view>
+        </view>
+        <view class="sk-block sk-line" style="width:76rpx"></view>
+      </view>
+      <view class="sites-skeleton-article-copy">
+        <view class="sk-block sk-line" wx:for="{{articles}}" wx:key="*this" style="width:{{item}}%"></view>
+      </view>
+    </view>
+
+    <view class="sites-skeleton-rail">
+      <view class="sites-skeleton-rail-card">
+        <view class="sk-block sk-circle" style="width:48rpx;height:48rpx"></view>
+        <view class="sk-block sk-line" style="width:62%"></view>
+        <view class="sk-block sk-line" style="width:92%"></view>
+        <view class="sk-block sk-line" style="width:74%"></view>
+        <view class="sk-block sk-line" style="width:104rpx;height:34rpx"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sites-skeleton-status">
+    <view class="sites-skeleton-status-kicker">Building your site</view>
+    <view class="sites-skeleton-status-title">Your site is taking shape</view>
+    <view class="sites-skeleton-status-desc">Your first version will appear here automatically when it’s ready.</view>
+  </view>
+</view>

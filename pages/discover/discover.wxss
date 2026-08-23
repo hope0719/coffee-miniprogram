@@ -1,0 +1,271 @@
+/* 发现页 - 社区动态墙 */
+page {
+  --ink: #2d241e;
+  --coffee: #6c4432;
+  --cream: #f7f1e7;
+  --paper: #fdfaf4;
+  --line: #ded3c5;
+  --orange: #c66b3d;
+  background: #d8d1c7;
+}
+
+.discover {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6eee1 0%, var(--paper) 20%);
+  padding-bottom: 40rpx;
+}
+
+/* 页面标题 */
+.wall-title {
+  padding: 60rpx 32rpx 40rpx;
+  text-align: center;
+}
+
+.wall-tag {
+  color: #a66a48;
+  font-size: 18rpx;
+  letter-spacing: 6rpx;
+  font-weight: 700;
+}
+
+.wall-title-text {
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 52rpx;
+  font-weight: 500;
+  margin: 12rpx 0;
+  color: var(--ink);
+}
+
+.wall-sub {
+  font-size: 24rpx;
+  color: #8b796b;
+}
+
+/* 发布框 */
+.composer {
+  margin: 0 28rpx 32rpx;
+  padding: 20rpx;
+  border: 1rpx solid var(--line);
+  background: white;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 28rpx rgba(77, 60, 47, 0.06);
+}
+
+.composer-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #355044;
+  color: white;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  background: #faf7f1;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.composer-btn {
+  flex-shrink: 0;
+  padding: 14rpx 28rpx;
+  border-radius: 14rpx;
+  background: #e0d8cc;
+  color: #999;
+  font-size: 24rpx;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.composer-btn.active {
+  background: var(--coffee);
+  color: white;
+}
+
+/* 瀑布流 */
+.wall-grid {
+  padding: 0 24rpx;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  align-items: start;
+}
+
+.post-card {
+  background: white;
+  border: 1rpx solid #ebe1d5;
+  border-radius: 22rpx;
+  overflow: hidden;
+  box-shadow: 0 12rpx 36rpx rgba(71, 51, 38, 0.06);
+}
+
+.post-card.text-post {
+  grid-column: span 2;
+}
+
+.post-image {
+  width: 100%;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-emoji {
+  font-size: 100rpx;
+}
+
+/* 偶数位卡片图片矮一点，营造瀑布流效果 */
+.post-card:nth-child(even) .post-image {
+  height: 220rpx;
+}
+
+.post-body {
+  padding: 20rpx;
+}
+
+.text-post {
+  padding: 24rpx;
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.avatar {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  color: white;
+  font-size: 22rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.post-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-time {
+  font-size: 20rpx;
+  color: #aaa097;
+}
+
+.post-text {
+  font-size: 24rpx;
+  line-height: 1.7;
+  margin: 16rpx 0;
+  color: #5f5148;
+}
+
+.text-post .post-text {
+  font-size: 28rpx;
+}
+
+.post-actions {
+  border-top: 1rpx solid #f0e9e0;
+  padding-top: 16rpx;
+  display: flex;
+  gap: 28rpx;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #9e8f83;
+}
+
+.action-btn.liked {
+  color: #b85443;
+}
+
+.action-icon {
+  font-size: 26rpx;
+}
+
+.bottom-space {
+  height: 60rpx;
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  page {
+    --ink: #e8e0d6;
+    --coffee: #8b6a52;
+    --cream: #2a2520;
+    --paper: #1c1916;
+    --line: #3a342e;
+    background: #1a1815;
+  }
+
+  .discover {
+    background: linear-gradient(180deg, #25201a 0%, var(--paper) 20%);
+  }
+
+  .wall-title-text {
+    color: var(--ink);
+  }
+
+  .composer {
+    background: #25221e;
+    border-color: #3a342e;
+  }
+
+  .composer-input {
+    background: #2a2622;
+    color: var(--ink);
+  }
+
+  .post-card {
+    background: #25221e;
+    border-color: #3a342e;
+  }
+
+  .post-name {
+    color: var(--ink);
+  }
+
+  .post-text {
+    color: #b8a89a;
+  }
+
+  .post-actions {
+    border-top-color: #3a342e;
+  }
+
+  .action-btn {
+    color: #8a7f74;
+  }
+}

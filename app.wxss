@@ -1,0 +1,48 @@
+/* 全局样式 - 咖啡主题 */
+page {
+  --ink: #2d241e;
+  --coffee: #6c4432;
+  --cream: #f7f1e7;
+  --paper: #fdfaf4;
+  --sage: #73806c;
+  --line: #ded3c5;
+  --orange: #c66b3d;
+  background: #d8d1c7;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "STSong", "Songti SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view, text {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+input {
+  font-size: inherit;
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  page {
+    --ink: #e8e0d6;
+    --coffee: #8b6a52;
+    --cream: #2a2520;
+    --paper: #1c1916;
+    --line: #3a342e;
+    background: #1a1815;
+  }
+}

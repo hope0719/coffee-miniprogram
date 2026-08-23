@@ -1,0 +1,87 @@
+<view class="discover">
+  <!-- 页面标题区 -->
+  <view class="wall-title">
+    <text class="wall-tag">COMMUNITY</text>
+    <view class="wall-title-text">咖啡社区</view>
+    <text class="wall-sub">分享你的咖啡时光</text>
+  </view>
+
+  <!-- 发布框 -->
+  <view class="composer">
+    <view class="composer-avatar">{{userInitial}}</view>
+    <input
+      class="composer-input"
+      placeholder="分享你的咖啡故事..."
+      value="{{newPost}}"
+      bindinput="onPostInput"
+      confirm-type="send"
+      bindconfirm="onPostSubmit"
+    />
+    <view class="composer-btn {{newPost ? 'active' : ''}}" bindtap="onPostSubmit">
+      发布
+    </view>
+  </view>
+
+  <!-- 动态瀑布流 -->
+  <view class="wall-grid">
+    <block wx:for="{{posts}}" wx:key="id">
+      <!-- 图文卡片 -->
+      <view class="post-card" wx:if="{{item.image}}">
+        <view class="post-image" style="background: {{item.bgColor}}">
+          <text class="post-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="post-body">
+          <view class="post-head">
+            <view class="avatar" style="background: {{item.avatarColor}}">{{item.initial}}</view>
+            <view class="post-meta">
+              <text class="post-name">{{item.name}}</text>
+              <text class="post-time">{{item.time}}</text>
+            </view>
+          </view>
+          <view class="post-text">{{item.content}}</view>
+          <view class="post-actions">
+            <view class="action-btn {{item.liked ? 'liked' : ''}}" bindtap="onLike" data-id="{{item.id}}">
+              <text class="action-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+              <text>{{item.likes}}</text>
+            </view>
+            <view class="action-btn">
+              <text class="action-icon">💬</text>
+              <text>{{item.comments}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 纯文字卡片（跨两列） -->
+      <view class="post-card text-post" wx:else>
+        <view class="post-head">
+          <view class="avatar" style="background: {{item.avatarColor}}">{{item.initial}}</view>
+          <view class="post-meta">
+            <text class="post-name">{{item.name}}</text>
+            <text class="post-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="post-text">{{item.content}}</view>
+        <view class="post-actions">
+          <view class="action-btn {{item.liked ? 'liked' : ''}}" bindtap="onLike" data-id="{{item.id}}">
+            <text class="action-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text>{{item.likes}}</text>
+          </view>
+          <view class="action-btn">
+            <text class="action-icon">💬</text>
+            <text>{{item.comments}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="wall-empty" wx:if="{{posts.length === 0}}">
+    <view class="wall-empty-emoji">☕</view>
+    <view class="wall-empty-title">还没有动态</view>
+    <view class="wall-empty-sub">分享你的第一杯咖啡吧</view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

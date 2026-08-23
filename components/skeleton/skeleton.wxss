@@ -1,0 +1,173 @@
+.sites-skeleton-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #fbfaf8;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 骨架块 + shimmer 动画（对应 react-loading-skeleton 的 baseColor/highlightColor/duration） */
+.sk-block {
+  background: #eceae7;
+  background-image: linear-gradient(90deg, #eceae7 0%, #f9f8f6 50%, #eceae7 100%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 2.8s ease-in-out infinite;
+  border-radius: 8rpx;
+}
+@keyframes sk-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sk-circle { border-radius: 50%; width: 34rpx; height: 34rpx; }
+.sk-ico { width: 18rpx; height: 18rpx; border-radius: 5rpx; }
+.sk-search { width: 100%; height: 36rpx; border-radius: 10rpx; }
+.action-btn { width: 94rpx; height: 34rpx; border-radius: 8rpx; }
+
+.sites-skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76rpx;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid #e7e4df;
+  background: #ffffff;
+}
+.sites-skeleton-brand,
+.sites-skeleton-search,
+.sites-skeleton-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.sites-skeleton-search { width: 360rpx; }
+.sites-skeleton-actions { justify-content: flex-end; }
+
+.sites-skeleton-shell {
+  flex: 1;
+  display: flex;
+  gap: 40rpx;
+  padding: 40rpx 48rpx 120rpx;
+}
+.sites-skeleton-sidebar {
+  flex: 0 0 160rpx;
+  border-right: 1rpx solid #ece9e5;
+  padding-right: 24rpx;
+}
+.sites-skeleton-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+.sites-skeleton-sidebar-row {
+  display: flex;
+  align-items: center;
+  gap: 11rpx;
+}
+
+.sites-skeleton-article {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 820rpx;
+  margin: 0 auto;
+  width: 100%;
+}
+.sites-skeleton-article-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  margin-bottom: 24rpx;
+}
+.sites-skeleton-article-media {
+  flex: 1;
+  min-height: 210rpx;
+  border-radius: 14rpx;
+}
+.sites-skeleton-article-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 22rpx 0;
+}
+.sites-skeleton-article-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.sites-skeleton-article-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.sites-skeleton-rail {
+  flex: 0 0 200rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+.sites-skeleton-rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e7e4df;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.sites-skeleton-status {
+  position: fixed;
+  top: 110rpx;
+  left: 20rpx;
+  right: 20rpx;
+  margin: 0 auto;
+  max-width: 620rpx;
+  padding: 20rpx 22rpx;
+  border: 1rpx solid #dedbd6;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 18rpx 50rpx rgba(24, 24, 27, 0.09);
+  text-align: center;
+}
+.sites-skeleton-status-kicker {
+  display: block;
+  color: #77736e;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  text-transform: uppercase;
+}
+.sites-skeleton-status-title {
+  margin: 8rpx 0 4rpx;
+  color: #18181b;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.sites-skeleton-status-desc {
+  color: #666663;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sites-skeleton-preview { background: #0f0f10; }
+  .sk-block {
+    background: #2a2a2c;
+    background-image: linear-gradient(90deg, #2a2a2c 0%, #3a3a3d 50%, #2a2a2c 100%);
+  }
+  .sites-skeleton-header { background: #161616; border-bottom-color: #2a2a2c; }
+  .sites-skeleton-sidebar { border-right-color: #2a2a2c; }
+  .sites-skeleton-rail-card { background: rgba(255, 255, 255, 0.05); border-color: #2a2a2c; }
+  .sites-skeleton-status { background: rgba(22, 22, 22, 0.97); border-color: #2a2a2c; }
+  .sites-skeleton-status-title { color: #ededed; }
+  .sites-skeleton-status-desc { color: #a0a0a0; }
+  .sites-skeleton-status-kicker { color: #8a8a8a; }
+}
